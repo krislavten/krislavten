@@ -5,34 +5,31 @@ GitHub [@krislavten](https://github.com/krislavten) · X [@kris_wpf](https://x.c
 
 **[中文版本 →](./README.md)**
 
-> I build agent apps and the platform under them; coding, releases and on-call are now mostly handled by a team of agents.
+> Bringing agents from individual productivity into team workflows. I build the managed platform underneath and the collaboration apps on top.
 
-I lead AI infrastructure at Yuanfudao and also build business-facing agent apps. I started with **Rush**, an enterprise AI app builder, then pulled the sandbox, stateful session and credential pieces that worked in Rush into **AgentHub**, our enterprise managed-agent platform (Managed Agents / Agent Harness). Built on top of AgentHub, I worked solo with my agent team to ship **Band**, a human-in-the-loop collaboration platform for AI-generated artifacts, in a month.
-
-I rarely write code by hand now; most of my time goes into product definition, system architecture, setting rules and making calls, while figuring out how to keep coding, review, releases and production troubleshooting running reliably with agents.
+I lead AI infrastructure at Yuanfudao and also build business-facing agent apps. I started with **Rush**, an enterprise AI app builder, then pulled the sandbox, stateful session and credential pieces that worked in Rush into **AgentHub**, our enterprise managed-agent platform (Managed Agents / Agent Harness). On top of AgentHub, we built **Band**, a platform where humans and agents collaborate around AI-generated artifacts.
 
 ## Selected Work
 
-### Band — human-in-the-loop collaboration for AI-generated artifacts (2026.10–present, founder · solo owner)
+### Band — team collaboration for AI-generated artifacts (2026.10–present, lead)
 
 [Website](https://kanyun-ai-explore.github.io/band/) · [Community](https://github.com/kanyun-ai-explore/band-community) · [Official Plugins](https://github.com/kanyun-ai-explore/band-official-plugins) · [Official Workshops](https://github.com/kanyun-ai-explore/band-official-workshops) · [Band Design](https://kanyun-ai-explore.github.io/band-design/)
 
-**The problem:** AI can produce a first draft of a doc, web page or video in minutes; the hard part is getting a team to iterate on it until it's ready to ship. Collaboration today still falls back to pasting screenshots into group chats or writing separate notes explaining "page 3, paragraph 2."
+**The problem:** Agents have already made individuals much faster, yet there still hasn't been a good answer for bringing agents into real business workflows so the whole team moves faster together. Docs, web pages and videos get drafted in minutes, but the moment a team needs to review, iterate and ship them, collaboration falls back to screenshots in group chats.
 
 **Core design:**
 
-- **Comments anchored to content.** Comment directly on a paragraph, an image region or a video timestamp — no explaining where to look.
-- **Human-in-the-loop revisions with receipts.** Hand one or more comments to an agent; it generates a new version and replies under each comment with what changed and in which revision, waiting for sign-off before moving to the next stage.
-- **Every version preserved for side-by-side comparison.** Revisions are tracked by content so you can inspect and compare any version; comments travel with the content and stay anchored in newer revisions.
-- **Workshops define workflows, plugins compose the UI.** Stages, approval gates and artifact shapes are defined in Git as "workshops," while viewers, panels and collaboration components are assembled from plugins running directly on AgentHub stateful sessions.
+- **Everything is a plugin.** Viewers, panels, collaboration widgets and artifact renderers are all composed from plugins rather than hardcoded to one domain; developers can extend UI and capabilities with the public SDK and CLI.
+- **Workshops define business workflows.** Stages, approvals and deliverable formats are defined in Git as "workshops," embedding agents into each team's actual workflow.
+- **Comments anchored to content, iterated by humans and agents.** Teammates comment directly on a paragraph, an image region or a video timestamp, hand changes to an agent that returns a new version with receipts, and sign off before moving forward.
+- **Every version preserved for side-by-side comparison.** Revisions are tracked by content so any version can be inspected and compared; comments travel with content and stay anchored across revisions, all running on AgentHub stateful sessions.
 
 **Progress & ecosystem:**
 
-- Started in October 2026 and built solo (product, engineering and ops) with my agent team; entered production beta in November and launched publicly in December.
-- Supports sharing/export, merging comments into agent threads, a knowledge base, GitLab MR and check delivery, mobile web, a video studio and a CLI.
+- Entered production beta in November 2026 and launched publicly in December; supports sharing/export, merging comments into agent threads, a knowledge base, GitLab MR and check delivery, mobile web, a video studio and a CLI.
 - Open-sourced [official plugins](https://github.com/kanyun-ai-explore/band-official-plugins), [official workshops](https://github.com/kanyun-ai-explore/band-official-workshops) (docs, promo videos, web pages, teaching tools, etc.) and [Band Design](https://kanyun-ai-explore.github.io/band-design/) (44 components); developers can spin up custom viewers and workflows locally in 30 seconds with `@kanyun-ai-infra/band-plugin-sdk` and `@kanyun-ai-infra/band-cli`.
 
-### AgentHub — enterprise managed-agent platform (2026.01–present, founder · engineering & ops lead)
+### AgentHub — enterprise managed-agent platform (2026.01–present, lead)
 
 [Website](https://kanyun-ai-explore.github.io/pilot/) · [Showcase](https://github.com/kanyun-ai-explore/agenthub-showcase)
 
@@ -84,7 +81,7 @@ Requests write to the state store and return immediately, while sandbox acquisit
 
 </details>
 
-### Rush — enterprise AI app platform (2025–2026, founder · engineering & ops lead)
+### Rush — enterprise AI app platform (2025–2026, lead)
 
 Users describe what they want in natural language, and Rush generates a full web app with live preview. As of June 2026: **17,000+ projects**, **3,000+ users**, **500k+ messages**, **400+ agents** and **~1,000 monthly active builders** internally.
 
@@ -107,21 +104,19 @@ Almost all of AgentHub and Band's code is written by a team of agents, and they 
 
 - **[codeontic](https://github.com/krislavten/codeontic)** — At a deploy review, ops asked: "do you still have control over code that agents mostly wrote?" codeontic is my answer: a machine-checkable behavioral model above the code, with a deterministic checker verifying on every PR that the code hasn't drifted from it.
 - **[Sparring](https://github.com/krislavten/sparring)** — cross-model adversarial code review: a second AI dedicated to finding flaws in Claude's code; one of the agent team's required merge gates.
-- **[OpenRush](https://github.com/kanyun-rush/open-rush)** — open-source, self-hosted managed-agents platform for Claude Code.
-- **[cowork-mdm](https://github.com/krislavten/cowork-mdm)** — enterprise deployment toolkit for Claude Desktop.
 - **Agent plugins & production CLIs** — [ai-sdk-provider-dsh](https://github.com/krislavten/ai-sdk-provider-dsh), [ai-explore-review-loop-plugin](https://github.com/kanyun-inc/ai-explore-review-loop-plugin), and a set of npm CLIs that let agents operate our production systems directly (`octo-cli` for observability, `conso-cli` for ops, `docz-cli` for docs, `jira-cli` for collaboration).
 
 ## Working Principles
 
-- **Agents writing code is settled.** So "in control of the code" no longer means "someone has read every line"; it means "how the system should behave is written somewhere a machine can check."
-- **Define "correct" before handing work to an agent.** Acceptance criteria, merge rules and role boundaries are written as files and enforced by scripts, not by memory.
-- **Rules come from real mistakes.** Every rule should be able to name the mistake that led to it.
-- **Build the tools, and use them.** AgentHub, Band and the team tooling are written by agents, and I use them every day.
+- **From individual productivity to team workflows.** Having an agent help one person is only the starting point; the real value is embedding agents into business workflows so the whole team works faster together.
+- **System gates over verbal agreements.** Whether it's pre-release eval gates, least-privilege credential proxies or deterministic code checks, encoding "what's right" into machine-checked rules beats cleaning up afterward.
+- **Keep everything pluggable and composable.** Separate platform from business, define workflows in Git, and build UI and capabilities as plugins — leaving change to the business and stability and governance to the platform.
+- **Prove it in your own production first.** AgentHub was extracted from Rush, and Band was built on AgentHub — every tool solves our own real problems and survives production traffic and on-call before opening up.
 
 ## Tech
 
 - **AI & Agent:** `Claude Agent SDK` · `AI SDK` · `MCP` · `Claude Code` · `Codex` · `OpenTelemetry`
-- **Full-stack & Cloud Native:** `TypeScript` · `Node.js` · `React` · `Next.js` · `Hono` · `PostgreSQL` · `Redis` · `Docker` · `Kubernetes`
+- **Full-stack & Engineering:** `TypeScript` · `Node.js` · `React` · `Next.js` · `Hono` · `PostgreSQL` · `Redis`
 
 ## Contact
 

@@ -5,34 +5,31 @@ GitHub [@krislavten](https://github.com/krislavten) · X [@kris_wpf](https://x.c
 
 **[English →](./README.en.md)**
 
-> 我做 Agent 应用，也做底层平台；开发、发布和值班，现在主要由一支 Agent 团队来做。
+> 让 Agent 从个人提效走进团队业务。我做底层的托管平台，也做面向团队的协作应用。
 
-我在猿辅导负责 AI 基础设施，同时也做面向业务的 Agent 应用。最先做的是企业 AI 应用平台 **Rush**；后面把 Rush 里跑通的沙箱、有状态会话和凭据管理抽出来，做成了企业级托管 Agent 平台 **AgentHub**（Managed Agents / Agent Harness）。有了这个平台之后，我一个人带着 Agent 团队，用一个月做出了面向 AI 产物的人机协作平台 **Band**。
-
-现在我很少手写代码，主要精力放在产品定义、系统架构、定规则和做决策；写代码、审查、发布和线上排障这些事，都在持续摸索怎么交给 Agent 稳定跑起来。
+我在猿辅导负责 AI 基础设施，同时也做面向业务的 Agent 应用。最先做的是企业 AI 应用平台 **Rush**；后面把 Rush 里跑通的沙箱、有状态会话和凭据管理抽出来，做成了企业级托管 Agent 平台 **AgentHub**（Managed Agents / Agent Harness）。在这个平台之上，又做出了面向 AI 产物、人和 Agent 一起协作的平台 **Band**。
 
 ## 代表工作
 
-### Band：面向 AI 产物的人机协作平台（2026.10 至今，产品发起人 · 个人 Solo）
+### Band：面向 AI 产物的团队协作平台（2026.10 至今，负责人）
 
 [官网](https://kanyun-ai-explore.github.io/band/) · [社区仓库](https://github.com/kanyun-ai-explore/band-community) · [官方插件](https://github.com/kanyun-ai-explore/band-official-plugins) · [官方工坊](https://github.com/kanyun-ai-explore/band-official-workshops) · [Band Design](https://kanyun-ai-explore.github.io/band-design/)
 
-**要解决的问题：** AI 能很快做出一稿文档、页面或视频，难的是团队怎么一起把它改到能交付。现在的协作大多还停留在截图发群聊，或者另开文档描述「第几页第几行」。
+**要解决的问题：** 用上 Agent 之后，个人产出效率明显提高了，但 Agent 怎么真正进入业务、帮整个团队一起提效，一直没有好办法。文档、页面、视频很快能出初稿，可团队要一起审、一起改、最后交付时，协作往往又退回到截图发群聊。
 
 **核心设计：**
 
-- **意见挂在内容上。** 直接在文档的一段话、图片的一块区域、视频的一个时间点上提意见，不用来回解释要改哪里。
-- **人机协同修改与回执确认。** 把一条或几条意见交给 Agent，它改出新版本，并在每条意见下写明改了什么、改在哪一版，等提意见的人确认后再推进下一阶段。
-- **每一版都留着，随时并排对比。** 版本按内容记录，可以随时回看和对比；意见跟着内容走，新版本里同一处还能接住。
-- **工坊定义流程，插件拼装界面。** 一类工作分几个阶段、谁来审批、产物长什么样，通过 Git 里的「工坊」定义；查看器、面板和协作组件由插件拼成，底层直接复用 AgentHub 的有状态托管会话。
+- **一切皆插件。** 查看器、面板、协作组件和各类产物渲染全部由插件拼装，不写死具体业务形态；开发者用公开的 SDK 和 CLI 就能扩展自己的界面和能力。
+- **工坊定义业务流程。** 一类工作分几个阶段、谁来审批、交付物长什么样，通过 Git 里的「工坊」定义，把 Agent 真正嵌进团队自己的流程里。
+- **意见挂在内容上，人和 Agent 接力修改。** 成员直接在文档段落、图片区域或视频时间点上提意见，交给 Agent 改出新版本并附上改动回执，等提意见的人确认后再往下推进。
+- **每一版都留着，随时并排对比。** 版本按内容记录，随时可以回看和对比；意见跟着内容走，新版本里同一处还能接住。底层直接复用 AgentHub 的有状态托管会话。
 
 **进展与生态：**
 
-- 2026 年 10 月启动，产品、研发和运维都由我一个人带着 Agent 团队来做；11 月上线生产内测，12 月正式对外发布。
-- 已覆盖分享导出、评论并入对话、资料库、GitLab MR 和检查交付、移动端、视频工坊以及 CLI。
+- 2026 年 11 月上线生产内测，12 月正式对外发布；已覆盖分享导出、评论并入对话、资料库、GitLab MR 和检查交付、移动端、视频工坊以及 CLI。
 - 配套开源了[官方插件](https://github.com/kanyun-ai-explore/band-official-plugins)、[官方工坊](https://github.com/kanyun-ai-explore/band-official-workshops)（文档写作、宣传视频、网页、教具等）和 [Band Design](https://kanyun-ai-explore.github.io/band-design/)（44 个组件），开发者用 `@kanyun-ai-infra/band-plugin-sdk` 和 `@kanyun-ai-infra/band-cli` 30 秒就能在本地跑起自定义查看器和工作流程。
 
-### AgentHub：企业级托管 Agent 平台（2026.01 至今，产品发起人 · 研发/运维负责人）
+### AgentHub：企业级托管 Agent 平台（2026.01 至今，负责人）
 
 [官网](https://kanyun-ai-explore.github.io/pilot/) · [Showcase](https://github.com/kanyun-ai-explore/agenthub-showcase)
 
@@ -84,7 +81,7 @@ flowchart LR
 
 </details>
 
-### Rush：企业级 AI 应用构建平台（2025–2026，产品发起人 · 研发/运维负责人）
+### Rush：企业级 AI 应用构建平台（2025–2026，负责人）
 
 用户用自然语言描述需求，Rush 生成带实时预览的完整 Web 应用。截至 2026 年 6 月，公司内部累计创建了 **17,000+ 个项目**、覆盖 **3,000+ 名用户**、产生 **50 万+ 条消息**、积累了 **400+ 个 Agent**，每月大约有 **1,000 人**在上面做应用。
 
@@ -107,21 +104,19 @@ AgentHub 和 Band 的代码基本都是由一支 Agent 团队写的，发布和�
 
 - **[codeontic](https://github.com/krislavten/codeontic)**：一次上线评审里，运维问：「大部分由 Agent 写的代码，你们还控制得住吗？」codeontic 就是我的回答——在代码之上维护一层机器可以核对的行为模型，每个 PR 都用确定性检查器确认代码还没偏离模型。
 - **[Sparring](https://github.com/krislavten/sparring)**：跨模型对抗式代码审查工具，让另一个 AI 专门挑 Claude 写的代码里的毛病，现在是 Agent 团队合并前的必过门禁之一。
-- **[OpenRush](https://github.com/kanyun-rush/open-rush)**：开源、可自部署的 Claude Code 托管 Agent 平台。
-- **[cowork-mdm](https://github.com/krislavten/cowork-mdm)**：Claude Desktop 的企业批量部署工具。
 - **Agent 插件和生产系统 CLI**：[ai-sdk-provider-dsh](https://github.com/krislavten/ai-sdk-provider-dsh)、[ai-explore-review-loop-plugin](https://github.com/kanyun-inc/ai-explore-review-loop-plugin)，以及一组让 Agent 直接操作公司生产系统的 npm CLI（`octo-cli` 查可观测、`conso-cli` 做运维、`docz-cli` 读写文档、`jira-cli` 管协作）。
 
 ## 工作原则
 
-- **Agent 写代码已成定局。** 所以「控制住代码」不再意味着「有人读过每一行」，而是「系统该怎么运转，写在机器能核对的地方」。
-- **先定义怎样算对，再交给 Agent。** 验收标准、合并规则和角色边界都写成文件、由脚本执行，不靠人记。
-- **规则来自真实的错误。** 每条规则都应该能说清楚，是哪一次出错促成的。
-- **工具自己造，也自己用。** AgentHub、Band 和这套团队工具都由 Agent 编写，我自己每天都在用。
+- **从个人提效走向团队提效。** 让单个 Agent 帮个人干活只是起点，更有价值的是把 Agent 嵌进真实的业务流程里，让整个团队一起用起来。
+- **靠系统门禁，不靠口头约定。** 无论是上线前的评测卡点、最小权限凭据代理，还是代码的行为校验，把「什么是对的」写成机器能核对的规则，比事后补救可靠得多。
+- **一切尽量可插拔、可组合。** 平台和业务分开，流程用 Git 定义，界面和能力靠插件扩展——把变化留给业务，把稳定和治理留在平台。
+- **先在自己的真实生产里跑透。** 从 Rush 抽出 AgentHub，再在 AgentHub 上做出 Band，每套工具都是先解决自己的真实问题、扛过线上流量和值班，再开放出来。
 
 ## 技术栈
 
 - **AI & Agent**：`Claude Agent SDK` · `AI SDK` · `MCP` · `Claude Code` · `Codex` · `OpenTelemetry`
-- **全栈与云原生**：`TypeScript` · `Node.js` · `React` · `Next.js` · `Hono` · `PostgreSQL` · `Redis` · `Docker` · `Kubernetes`
+- **全栈与工程**：`TypeScript` · `Node.js` · `React` · `Next.js` · `Hono` · `PostgreSQL` · `Redis`
 
 ## 联系方式
 
