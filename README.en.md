@@ -21,8 +21,8 @@ I lead AI infrastructure at Yuanfudao and also build business-facing agent apps.
 
 - **Everything is a plugin.** Viewers, panels, collaboration widgets and artifact renderers are all composed from plugins rather than hardcoded to one domain; developers can extend UI and capabilities with the public SDK and CLI.
 - **Workshops define business workflows.** Stages, approvals and deliverable formats are defined in Git as "workshops," embedding agents into each team's actual workflow.
-- **Comments anchored to content, iterated by humans and agents.** Teammates comment directly on a paragraph, an image region or a video timestamp, hand changes to an agent that returns a new version with receipts, and sign off before moving forward.
-- **Every version preserved for side-by-side comparison.** Revisions are tracked by content so any version can be inspected and compared; comments travel with content and stay anchored across revisions, all running on AgentHub stateful sessions.
+- **Comments anchored to content, iterated by humans and agents.** Teammates comment directly on a paragraph, an image region or a video timestamp, hand changes to an agent that returns a new version with receipts, compare any preserved revision side by side, and sign off before moving forward.
+- **Built on a managed-agent platform.** Runs directly on AgentHub, reusing its sandboxing, sessions, credentials and observability so the app layer stays focused on collaboration and workflows.
 
 **Progress & ecosystem:**
 
@@ -81,7 +81,7 @@ Requests write to the state store and return immediately, while sandbox acquisit
 
 </details>
 
-### Rush — enterprise AI app platform (2025–2026, lead)
+### Rush — enterprise AI app platform (2025–present, lead)
 
 Users describe what they want in natural language, and Rush generates a full web app with live preview. As of June 2026: **17,000+ projects**, **3,000+ users**, **500k+ messages**, **400+ agents** and **~1,000 monthly active builders** internally.
 
