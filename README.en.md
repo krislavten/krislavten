@@ -9,9 +9,28 @@ GitHub [@krislavten](https://github.com/krislavten) · X [@kris_wpf](https://x.c
 
 I lead AI infrastructure at Yuanfudao and also build business-facing agent apps. I started with **Rush**, an enterprise AI app builder, then pulled the sandbox, session and credential pieces that worked in Rush into **AgentHub**, our enterprise managed-agent platform. Built on top of AgentHub, I worked solo with my agent team to ship **Band**, a collaboration workspace for AI-generated artifacts, in a month.
 
-I'm also a heavy agent user — **200B+ tokens a month**. From September to November 2026, my agent team merged **5,500+ PRs** across AgentHub and Band while handling releases and production on-call for both. I rarely write code by hand now; most of my time goes into architecture, rules and making calls.
+I rarely write code by hand now; most of my time goes into product definition, system architecture, setting rules and making calls, while figuring out how to keep coding, review, releases and troubleshooting running reliably with agents.
 
 ## Selected Work
+
+### Band — team collaboration for AI-generated artifacts (2026.10–present, founder · solo owner)
+
+[Website](https://kanyun-ai-explore.github.io/band/) · [Community](https://github.com/kanyun-ai-explore/band-community) · [Official Plugins](https://github.com/kanyun-ai-explore/band-official-plugins) · [Official Workshops](https://github.com/kanyun-ai-explore/band-official-workshops) · [Band Design](https://kanyun-ai-explore.github.io/band-design/)
+
+**The problem:** AI can produce a first draft of a doc, web page or video in minutes; the hard part is getting a team to iterate on it until it's ready to ship. Collaboration today still falls back to pasting screenshots into group chats or writing separate notes explaining "page 3, paragraph 2."
+
+**Core design:**
+
+- **Comments anchored to content.** Comment directly on a paragraph, an image region or a video timestamp — no explaining where to look.
+- **Hand off to an agent with receipts.** Pass one or more comments to an agent; it generates a new version and replies under each comment with what changed and in which revision, waiting for sign-off.
+- **Every version preserved for side-by-side comparison.** Revisions are tracked by content so you can inspect and compare any version; comments travel with the content and stay anchored in newer revisions.
+- **Workshops define workflows, plugins compose the UI.** Stages, approvals and artifact shapes are defined in Git as "workshops," while viewers, panels and collaboration components are assembled from plugins running on AgentHub managed sessions.
+
+**Progress & ecosystem:**
+
+- Started in October 2026 and built solo (product, engineering and ops) with my agent team; entered production beta in November and launched publicly in December.
+- Supports sharing/export, merging comments into agent threads, a knowledge base, GitLab MR and check delivery, mobile web, a video studio and a CLI.
+- Open-sourced [official plugins](https://github.com/kanyun-ai-explore/band-official-plugins), [official workshops](https://github.com/kanyun-ai-explore/band-official-workshops) (docs, promo videos, web pages, teaching tools, etc.) and [Band Design](https://kanyun-ai-explore.github.io/band-design/) (44 components); developers can build custom viewers and workflows using `@kanyun-ai-infra/band-plugin-sdk` and `@kanyun-ai-infra/band-cli`.
 
 ### AgentHub — enterprise managed-agent platform (2026.01–present, founder · engineering & ops lead)
 
@@ -65,28 +84,18 @@ Requests write to the state store and return immediately, while sandbox acquisit
 
 </details>
 
-### Band — team collaboration for AI-generated artifacts (2026.10–present, founder · solo owner)
-
-[Website](https://kanyun-ai-explore.github.io/band/) · [Community](https://github.com/kanyun-ai-explore/band-community)
-
-**The problem:** Agents can already generate docs, web pages and videos, yet once people get those outputs, collaboration still falls back to screenshots in group chats.
-
-**What it is:** A workspace where humans and agents collaborate on the same artifact — inline annotation, revision, version diffing, review and delivery. Workflows are defined in Git, artifact renderers extend via plugins, and managed sessions run directly on AgentHub.
-
-**Results:** Handling product, engineering and ops solo with my agent team, we went from **0 to 1 in 1 month (~3,500 PRs)**. Entered production beta in November 2026 and launched publicly in December with sharing/export, comments merged into agent threads, a knowledge base, GitLab MR and check delivery, mobile web, a video studio and a CLI.
-
 ### Rush — enterprise AI app platform (2025–2026, founder · engineering & ops lead)
 
 Users describe what they want in natural language, and Rush generates a full web app with live preview. As of June 2026: **17,000+ projects**, **3,000+ users**, **500k+ messages**, **400+ agents** and **~1,000 monthly active builders** internally.
 
-In H1 2026 I submitted **512 PRs** to Rush and pulled its proven sandbox isolation, session streaming and credential management into AgentHub. Featured as a [Volcengine official case study](https://mp.weixin.qq.com/s/Iz1qdkHW1iEIzqrEnf8Sug), and I was invited to speak about it at **Volcengine Force**.
+The sandbox isolation, session streaming and credential management proven in Rush were later extracted into AgentHub. Featured as a [Volcengine official case study](https://mp.weixin.qq.com/s/Iz1qdkHW1iEIzqrEnf8Sug), and I was invited to speak about it at **Volcengine Force**.
 
 ### Building and operating with an agent team (2026.07–present)
 
 Almost all of AgentHub and Band's code is written by a team of agents, and they handle releases and on-call too. The team is split across independent Claude Code, Codex and opencode sessions covering coordination, PM, development, dedicated review machines, blue-green deploys and on-call troubleshooting. I stick to architecture, rules, final calls and access control.
 
-- **Output** — from September to November 2026, the team merged **5,500+ PRs** (**~2,050** in AgentHub, **~3,500** in Band) while handling releases and on-call for both products.
-- **Quality** — before merge, every PR must pass four independent checks on the same commit: adversarial code review, deep review, mutation testing and CI. A task is done only when deployed to production with regression checks passing.
+- **Scope** — this setup now handles day-to-day development, blue-green releases and production on-call for both AgentHub and Band without me watching every line of code.
+- **Quality gates** — before merge, every PR must pass four independent checks on the same commit: adversarial code review, deep review, mutation testing and CI. A task is done only when deployed to production with regression checks passing.
 - **Stable operation** — each role's boundaries live in a file reloaded automatically on session restart, and past mistakes become rules in role files or hooks. To keep this running smoothly, I built the team messaging layer `kris-team` and a task board forked from [herdr-board](https://github.com/krislavten/herdr-board).
 
 ### Octopus & earlier work (2014–2025)

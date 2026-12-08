@@ -9,9 +9,28 @@ GitHub [@krislavten](https://github.com/krislavten) · X [@kris_wpf](https://x.c
 
 我在猿辅导负责 AI 基础设施，同时也做面向业务的 Agent 应用。最先做的是企业 AI 应用平台 **Rush**；后面把 Rush 里跑通的沙箱、会话和凭据管理抽出来，做成了企业级托管 Agent 平台 **AgentHub**。有了这个平台之后，我一个人带着 Agent 团队，用一个月做出了面向 AI 产物的协作平台 **Band**。
 
-我也是 Agent 的重度用户，每月消耗超过 **2,000 亿 token**。2026 年 9 到 11 月，我的 Agent 团队在 AgentHub 和 Band 两个仓库共合入 **5,500+ 个 PR**，同时负责两个产品的发布和线上值班。我现在很少自己写代码，主要精力放在架构设计、定规则和做决策。
+现在我很少手写代码，主要精力放在产品定义、系统架构、定规则和做决策；写代码、审查、发布和排障这些事，都在持续摸索怎么交给 Agent 稳定跑起来。
 
 ## 代表工作
+
+### Band：面向 AI 产物的团队协作平台（2026.10 至今，产品发起人 · 个人 Solo）
+
+[官网](https://kanyun-ai-explore.github.io/band/) · [社区仓库](https://github.com/kanyun-ai-explore/band-community) · [官方插件](https://github.com/kanyun-ai-explore/band-official-plugins) · [官方工坊](https://github.com/kanyun-ai-explore/band-official-workshops) · [Band Design](https://kanyun-ai-explore.github.io/band-design/)
+
+**要解决的问题：** AI 能很快做出一稿文档、页面或视频，难的是团队怎么一起把它改到能交付。现在的协作大多还停留在截图发群聊，或者另开文档描述「第几页第几行」。
+
+**核心设计：**
+
+- **意见挂在内容上。** 直接在文档的一段话、图片的一块区域、视频的一个时间点上提意见，不用来回解释要改哪里。
+- **交给 Agent 修改并附回执。** 把一条或几条意见交给 Agent，它改出新版本，并在每条意见下写明改了什么、改在哪一版，等提意见的人确认。
+- **每一版都留着，随时并排对比。** 版本按内容记录，可以随时回看和对比；意见跟着内容走，新版本里同一处还能接住。
+- **工坊定义流程，插件拼装界面。** 一类工作分几个阶段、谁来批准、产物长什么样，通过 Git 里的「工坊」定义；查看器、面板和协作组件由插件拼成，底层直接复用 AgentHub 的托管会话。
+
+**进展与生态：**
+
+- 2026 年 10 月启动，产品、研发和运维都由我一个人带着 Agent 团队来做；11 月上线生产内测，12 月正式对外发布。
+- 已覆盖分享导出、评论并入对话、资料库、GitLab MR 和检查交付、移动端、视频工坊以及 CLI。
+- 开源了[官方插件](https://github.com/kanyun-ai-explore/band-official-plugins)、[官方工坊](https://github.com/kanyun-ai-explore/band-official-workshops)（文档写作、宣传视频、网页、教具等）和 [Band Design](https://kanyun-ai-explore.github.io/band-design/)（44 个组件），开发者用 `@kanyun-ai-infra/band-plugin-sdk` 和 `@kanyun-ai-infra/band-cli` 就能开发自己的查看器和工作流程。
 
 ### AgentHub：企业级托管 Agent 平台（2026.01 至今，产品发起人 · 研发/运维负责人）
 
@@ -65,28 +84,18 @@ flowchart LR
 
 </details>
 
-### Band：面向 AI 产物的团队协作平台（2026.10 至今，产品发起人 · 个人 Solo）
-
-[官网](https://kanyun-ai-explore.github.io/band/) · [社区仓库](https://github.com/kanyun-ai-explore/band-community)
-
-**要解决的问题：** Agent 已经能直接产出文档、页面和视频，但大家拿到这些产物之后，协作方式还是截图发群聊。
-
-**怎么做的：** 做一个「人和 Agent 围绕同一份产物协作」的工作台，支持直接标注、修改、看版本差异和审批交付。流程用 Git 定义，产物渲染通过插件扩展，底层直接跑在 AgentHub 的托管会话上。
-
-**结果：** 产品、研发和运维都由我一个人带着 Agent 团队来做，**1 个月从 0 做到 1，合入约 3,500 个 PR**。2026 年 11 月上线生产内测，12 月正式对外发布，功能包括分享导出、评论并入对话、资料库、GitLab MR 和检查交付、移动端、视频工坊以及 CLI。
-
 ### Rush：企业级 AI 应用构建平台（2025–2026，产品发起人 · 研发/运维负责人）
 
 用户用自然语言描述需求，Rush 生成带实时预览的完整 Web 应用。截至 2026 年 6 月，公司内部累计创建了 **17,000+ 个项目**、覆盖 **3,000+ 名用户**、产生 **50 万+ 条消息**、积累了 **400+ 个 Agent**，每月大约有 **1,000 人**在上面做应用。
 
-2026 年上半年我在 Rush 仓库提了 **512 个 PR**，也把里面跑顺的沙箱隔离、会话流和凭据管理抽出来，做成了后面的 AgentHub。这个项目入选了[火山云官方案例](https://mp.weixin.qq.com/s/Iz1qdkHW1iEIzqrEnf8Sug)，我也受邀在**火山 Force 大会**做了分享。
+在 Rush 里跑顺的沙箱隔离、会话流和凭据管理，后来抽出来做成了 AgentHub。这个项目入选了[火山云官方案例](https://mp.weixin.qq.com/s/Iz1qdkHW1iEIzqrEnf8Sug)，我也受邀在**火山 Force 大会**做了分享。
 
 ### 用 Agent 团队做研发和运维（2026.07 至今）
 
 AgentHub 和 Band 的代码基本都是由一支 Agent 团队写的，发布和值班也是它们在做。团队由 Claude Code、Codex 和 opencode 的多个独立会话组成，分别负责协调、PM、开发、专用评审机代码审查、蓝绿发布和值班排障；我只负责架构设计、定规则、拍板和授权。
 
-- **产出**：2026 年 9 到 11 月，团队共合入 **5,500+ 个 PR**（AgentHub 约 **2,050** 个，Band 约 **3,500** 个），同时承担两个产品的线上发布和值班。
-- **质量**：每个 PR 合并前，必须在同一个 commit 上过四道独立检查——对抗式代码审查、深度审查、变异测试和 CI。任务要部署到生产环境、回归检查通过，才算完成。
+- **覆盖范围**：这套协作已经跑在 AgentHub 和 Band 两个产品的日常开发、蓝绿发布和线上值班上，不需要我盯着每一行改动。
+- **质量门禁**：每个 PR 合并前，必须在同一个 commit 上过四道独立检查——对抗式代码审查、深度审查、变异测试和 CI。任务要部署到生产环境、回归检查通过，才算完成。
 - **稳定运转**：每个角色的职责边界都写在文件里，会话重启后自动重新加载；团队犯过的错直接记成规则，写进角色文件或 hook。为了把这套协作跑顺，我写了团队消息层 `kris-team`，还基于 [herdr-board](https://github.com/krislavten/herdr-board) 搭了任务看板。
 
 ### Octopus 和早期经历（2014–2025）
