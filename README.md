@@ -1,104 +1,110 @@
-# Hi, I'm Kris
+# 你好，我是 Kris（吴鹏飞）
 
-**AI Infra Lead @ Yuanfudao (猿辅导 / Kanyun)** · Beijing
+**Agent Infra Lead @ 猿辅导** · 北京
 GitHub [@krislavten](https://github.com/krislavten) · X [@kris_wpf](https://x.com/kris_wpf)
 
-**[中文版本 →](./README.zh-CN.md)**
+**[English →](./README.en.md)**
 
-> I build agent apps and the platform under them — and a team of agents writes the code.
+> 让 Agent 从个人提效走进团队业务。我做底层的托管平台，也做面向团队的协作应用。
 
-I run AI infrastructure at Yuanfudao and explore where agents can be used in the business. On the application side: **Rush**, our enterprise AI app platform. On the platform side: **AgentHub**, our enterprise agent platform. What we learn in Rush becomes platform capabilities, and the platform gets the next agent app shipped faster.
+我在猿辅导负责 Agent 基础设施，同时也做面向业务的 Agent 应用。从最早的 **Rush**，到抽出来的托管平台 **AgentHub**，再到最近对外发布的团队协作平台 **Band**，一直在往「怎么让 Agent 真正进入业务和团队」这条路上探。
 
-I'm also a heavy agent user — 200B+ tokens a month. Agents now write almost all of my code; my focus has shifted to designing systems, setting rules and judging results.
+## 在做什么
 
-## Selected Work
+### Band — 面向 AI 产物的团队协作平台
 
-### AgentHub — enterprise agent platform (2026–present, lead)
+[官网](https://kanyun-ai-explore.github.io/band/) · [社区](https://github.com/kanyun-ai-explore/band-community) · [官方插件](https://github.com/kanyun-ai-explore/band-official-plugins) · [官方工坊](https://github.com/kanyun-ai-explore/band-official-workshops) · [Band Design](https://kanyun-ai-explore.github.io/band-design/)
 
-**The problem:** Getting one agent running is no longer hard; managing a fleet of them is. Changes have no versions or review, quality has no objective measure, and when production breaks nobody can say which change caused it.
+用上 Agent 之后，个人产出效率明显提高了，但 Agent 怎么真正进入业务、帮整个团队一起提效，一直没有好办法。文档、页面、视频很快能出初稿，可团队要一起审、一起改、最后交付时，协作往往又退回到截图发群聊。
 
-**Key decisions:**
+Band 是我对这个问题的尝试：
 
-- **Agents as code.** Agent definitions live as files in a Git repo; every change goes through commit, review and a pipeline, so it can be traced and rolled back.
-- **Evaluation before release.** Every version is evaluated before it deploys to production. The goal is for "no unevaluated version ships" to be enforced by the system, not by process.
-- **Platform and business, separated.** Business teams own only the role, skills and business tools; the platform provides runtime, model access, credentials, releases and session management. Models are vendor-neutral.
-- **Observability as its own module.** Sessions, events and traces aren't only for debugging — they're also where new eval cases come from.
+- **一切皆插件。** 查看器、面板、协作组件和产物渲染全部由插件拼装，不写死业务形态；用公开的 SDK 和 CLI 就能扩展自己的界面和能力。
+- **工坊定义业务流程。** 一类工作分几个阶段、谁来审批、交付物长什么样，通过 Git 里的「工坊」配置，把 Agent 嵌进团队自己的流程里。
+- **意见挂在内容上，人和 Agent 接力修改。** 直接在文档段落、图片区域或视频时间点提意见，交给 Agent 改出新版本并附改动回执，每一版都保留、随时并排对比。
+- **基于托管式 Agent 平台。** 底层直接构建在 AgentHub 上，应用层专注协作体验和业务流程。
 
-**Results:**
+目前已对外发布，并开源了[官方插件](https://github.com/kanyun-ai-explore/band-official-plugins)、[官方工坊](https://github.com/kanyun-ai-explore/band-official-workshops)和 [Band Design](https://kanyun-ai-explore.github.io/band-design/)（44 个组件）。
 
-- The platform serves **100% of production traffic**; Rush runs on it.
-- Beyond coding tasks, the platform supports voice agents (speech in/out and real-time voice conversation) and chat channels such as WeCom and Slack.
-- [AgentHub Showcase](https://github.com/kanyun-ai-explore/agenthub-showcase) has 10 agent apps across four scenarios — e-commerce, online education, language learning and production on-call — covering shopping, live lessons, homework help, real-time English voice conversation and on-call checks. Agent definitions, business tools and UI source are all open.
+### AgentHub — 企业级托管 Agent 平台
+
+[官网](https://kanyun-ai-explore.github.io/pilot/) · [Showcase](https://github.com/kanyun-ai-explore/agenthub-showcase)
+
+跑起来一个 Agent 已经不难，难的是管理一批 Agent：改动没有版本和评审，效果缺少客观评估，凭据散在各处配置里，线上出了问题也说不清是哪次改动造成的。
+
+- **Agent 即代码。** 定义以文件存在 Git 仓库里，改动走 commit、评审和流水线，可追溯、可回滚。
+- **评估过了再上线。** 发布前先跑评估，同时对接模型网关做按轮计费和预算控制，靠系统卡住未经评估的版本。
+- **凭据不落配置。** 模型和 MCP 凭据统一入 Vault，会话启动时冻结、运行时由网关注入；MCP 走白名单代理，调用和被拦出网全部记入审计。
+- **平台与业务分开，可观测反哺评测。** 业务方只关心角色、技能和工具；沙箱预热、会话编排、多模型路由、故障归因和 Trace 可观测由平台统一提供，线上 Trace 也直接用来补充新的评估用例。
+
+目前承接公司全部生产 Agent 流量，Rush 和 Band 都跑在上面；除编程任务外，也支持语音 Agent 以及企业微信、Slack 等渠道。[AgentHub Showcase](https://github.com/kanyun-ai-explore/agenthub-showcase) 开源了 4 个场景的 10 个 Agent 应用。
 
 <details>
-<summary>Runtime architecture</summary>
+<summary>运行架构</summary>
 
 ```mermaid
 flowchart LR
-    subgraph IN["Entry"]
-        UI["Console / hosted chat"]
+    subgraph IN["接入层"]
+        UI["控制台 / 托管对话页"]
         SDK["SDK / API"]
         GIT["Repo push → Pipeline"]
-        CH["Schedules / chat channels"]
+        CH["定时任务 / 对话渠道"]
     end
-    CP["Control plane<br/>auth · validate · create Session · enqueue"]
-    DB[("PostgreSQL<br/>state · events · startup jobs")]
-    CW["Control worker<br/>acquire / bind Sandbox · warm pool"]
+    CP["控制层<br/>鉴权 · 校验 · 创建 Session · 入队"]
+    DB[("PostgreSQL<br/>状态 · 事件 · 启动任务")]
+    CW["编排层<br/>申请 / 绑定 Sandbox · 预热池"]
     subgraph SB["Kanyun Sandbox"]
-        RT["Runtime<br/>Claude Code / Codex / live"]
-        PA["pod-agent<br/>Git · model · object-storage proxy"]
+        RT["运行时进程<br/>Claude Code / Codex / live"]
+        PA["pod-agent<br/>Git · 模型 · 对象存储代理"]
     end
-    GW["Credential gateway<br/>MCP proxy · allowlist · secret injection"]
-    UP["Model services · MCP · repos"]
+    GW["凭据网关<br/>MCP 代理 · 白名单 · Vault 注入 · 审计"]
+    UP["模型服务 · MCP · 代码仓库"]
     IN --> CP --> DB --> CW --> SB
     RT --> GW --> UP
     PA --> UP
-    RT -. events .-> DB
-    DB -. SSE / status .-> IN
+    RT -. 事件回流 .-> DB
+    DB -. SSE / 状态查询 .-> IN
 ```
 
-Requests are written to the state store and return immediately. Sandbox acquisition, startup and health checks run in background orchestration; runtime events are written back to the platform and pushed to pages and API callers over SSE. Agent definitions contain only credential references; the gateway injects credentials at runtime.
+请求写入状态库后立即返回，Sandbox 的申请、启动和健康检查在后台异步完成；运行时事件写回平台，通过 SSE 推给页面和 API 调用方。Agent 定义只含凭据引用，凭据在会话启动时从 Vault 冻结、运行时由网关注入。
 
 </details>
 
-### Rush — enterprise AI app platform (core maintainer)
+### Rush — 企业级 AI 应用构建平台
 
-Users describe what they want in natural language, and Rush generates a full web app with live preview. As of June 2026: **17,000+ projects and 3,000+ users** internally, with ~1,000 people creating projects each month. In H1 2026 I submitted 512 PRs to the Rush repo.
+用自然语言描述需求，直接生成带实时预览的完整 Web 应用。内部已累计 17,000+ 个项目、3,000+ 名用户；里面跑顺的沙箱隔离、会话流和凭据管理，后来抽出来做成了 AgentHub。项目入选过[火山云官方案例](https://mp.weixin.qq.com/s/Iz1qdkHW1iEIzqrEnf8Sug)，我也在火山 Force 大会做过分享。
 
-### Building with an agent team (H2 2026–present)
+### 用 Agent 团队做研发
 
-Almost all of AgentHub's code is written by a team of agents — Claude Code, Codex and opencode sessions. I set the rules, make the final calls and grant access.
+AgentHub 和 Band 的日常开发、发布和值班，现在大部分由一支 Agent 团队在做。把 Claude Code、Codex 和 opencode 拆成多个独立会话，分别负责协调、PM、开发、专用评审机代码审查、蓝绿发布和值班排障；我自己负责架构设计、定规则和拍板。
 
-- **Output** — July to early October 2026, the team merged **~1,600 PRs** into AgentHub, 1,000+ of them in September.
-- **Quality** — before merge, every PR must pass four independent checks on the same commit: adversarial code review, deep review, mutation testing and CI. A task is done only when it's deployed to production and regression checks pass.
-- **Stable operation** — each role's boundaries live in a file that's reloaded automatically when a session restarts. Mistakes the team has made are recorded as rules in role files or hooks. For this I wrote the team's messaging layer, kris-team, and built a task board on a fork of herdr-board.
+- **质量门禁**：每个 PR 合并前在同一 commit 上过四道检查——对抗式代码审查、深度审查、变异测试和 CI；部署到生产且回归通过才算完成。
+- **稳定运转**：角色边界和踩过的坑直接写成文件规则或 hook，会话重启自动重载。为此写了团队消息层 `kris-team`，并基于 [herdr-board](https://github.com/krislavten/herdr-board) 搭了任务看板。
 
-### Octopus — company-wide observability platform (4 years)
+### 之前：Octopus
 
-RUM, logs, traces, alerts and LLM observability.
+转做 Agent 之前，花了四年负责公司级统一可观测平台 **Octopus**（覆盖 RUM、日志、Trace、告警和 LLM 可观测）。后来做 AgentHub 时，追踪和评测这一块直接沿用了这套生产里的经验。
 
-## Open Source
+## 开源项目
 
-- **[codeontic](https://github.com/krislavten/codeontic)** — At a deploy review, ops asked: "do you still have control over code that agents mostly wrote?" codeontic is my answer: a machine-checkable behavioral model above the code, with a deterministic checker verifying on every PR that the code still conforms to it.
-- **[Sparring](https://github.com/krislavten/sparring)** — a second AI that reviews Claude's code specifically to find defects; one of the agent team's merge checks.
-- **[OpenRush](https://github.com/kanyun-rush/open-rush)** — open-source, self-hosted managed-agents platform for Claude Code.
-- **[cowork-mdm](https://github.com/krislavten/cowork-mdm)** — enterprise deployment toolkit for Claude Desktop.
-- **Other agent tools** — [ai-sdk-provider-dsh](https://github.com/krislavten/ai-sdk-provider-dsh), [ai-explore-review-loop-plugin](https://github.com/kanyun-inc/ai-explore-review-loop-plugin), and a set of CLIs that let agents operate our production systems (observability, ops, docs and Jira; published to npm).
+- **[codeontic](https://github.com/krislavten/codeontic)**：一次上线评审里，运维问：「大部分由 Agent 写的代码，你们还控制得住吗？」codeontic 是我的回答——在代码之上维护一层机器可核对的行为模型，每个 PR 用确定性检查器确认代码没有偏离。
+- **[Sparring](https://github.com/krislavten/sparring)**：跨模型对抗式代码审查工具，让另一个 AI 专门挑 Claude 写的代码里的毛病，也是我们合并前的必过门禁之一。
+- **Agent 插件与生产 CLI**：[ai-sdk-provider-dsh](https://github.com/krislavten/ai-sdk-provider-dsh)、[ai-explore-review-loop-plugin](https://github.com/kanyun-inc/ai-explore-review-loop-plugin)，以及一组让 Agent 操作生产系统的 npm CLI（`octo-cli`、`conso-cli`、`docz-cli`、`jira-cli`）。
 
-## Working Principles
+## 一些原则
 
-- **Agents writing code is settled.** So "in control of the code" no longer means "someone has read every line"; it means "how the system should behave is written somewhere a machine can check."
-- **Define "correct" before handing work to an agent.** Acceptance criteria, merge rules and role boundaries are written as files and enforced by scripts, not by memory.
-- **Rules come from real mistakes.** Every rule should be able to name the mistake that led to it.
-- **Build the tools, and use them.** AgentHub, Rush and the team tooling are written by agents, and I use them every day.
+- **从个人提效走向团队提效。** 让单个 Agent 帮个人干活只是起点，更有价值的是把 Agent 嵌进真实业务流程里，让整个团队一起用起来。
+- **靠系统门禁，不靠口头约定。** 无论是上线前的评测卡点、凭据代理，还是代码的行为校验，把「什么是对的」写成机器能核对的规则，比事后补救可靠得多。
+- **一切尽量可插拔、可组合。** 平台和业务分开，流程用 Git 定义，界面和能力靠插件扩展——把变化留给业务，把稳定和治理留在平台。
+- **先在自己的真实生产里跑透。** 从 Rush 抽出 AgentHub，再在 AgentHub 上做出 Band，每套工具都是先解决自己的真实问题、扛过线上流量和值班，再开放出来。
 
-## Tech
+## 常用技术
 
-`TypeScript` · `Node.js` · `React` · `Next.js` · `Hono` · `PostgreSQL` · `Redis` · `Docker` · `Kubernetes`
+`TypeScript` · `Node.js` · `React` · `Next.js` · `Hono` · `PostgreSQL` · `Redis`
 `Claude Agent SDK` · `AI SDK` · `MCP` · `Claude Code` · `Codex` · `OpenTelemetry`
 
-## Contact
+## 找我
 
-- Email — [adwerrd@hotmail.com](mailto:adwerrd@hotmail.com)
-- X — [@kris_wpf](https://x.com/kris_wpf)
-- 小红书 — @kriiswu
+- 邮箱：[adwerrd@hotmail.com](mailto:adwerrd@hotmail.com)
+- X：[@kris_wpf](https://x.com/kris_wpf)
+- 小红书：@kriiswu
