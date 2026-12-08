@@ -1,6 +1,6 @@
 # Hi, I'm Kris (Pengfei Wu)
 
-**AI Infra Lead @ Yuanfudao (猿辅导 / Kanyun)** · Beijing
+**Agent Infra Lead @ Yuanfudao (猿辅导)** · Beijing
 GitHub [@krislavten](https://github.com/krislavten) · X [@kris_wpf](https://x.com/kris_wpf)
 
 **[中文版本 →](./README.md)**
