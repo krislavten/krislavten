@@ -1,4 +1,4 @@
-# 你好，我是 Kris（吴鹏飞）
+# 你好，我是吴鹏飞
 
 **Agent Infra Lead @ 猿辅导** · 北京
 GitHub [@krislavten](https://github.com/krislavten) · X [@kris_wpf](https://x.com/kris_wpf)
