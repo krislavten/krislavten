@@ -7,13 +7,13 @@ GitHub [@krislavten](https://github.com/krislavten) · X [@kris_wpf](https://x.c
 
 > I build agent apps and the platform under them; coding, releases and on-call are now mostly handled by a team of agents.
 
-I lead AI infrastructure at Yuanfudao and also build business-facing agent apps. I started with **Rush**, an enterprise AI app builder, then pulled the sandbox, session and credential pieces that worked in Rush into **AgentHub**, our enterprise managed-agent platform. Built on top of AgentHub, I worked solo with my agent team to ship **Band**, a collaboration workspace for AI-generated artifacts, in a month.
+I lead AI infrastructure at Yuanfudao and also build business-facing agent apps. I started with **Rush**, an enterprise AI app builder, then pulled the sandbox, stateful session and credential pieces that worked in Rush into **AgentHub**, our enterprise managed-agent platform (Managed Agents / Agent Harness). Built on top of AgentHub, I worked solo with my agent team to ship **Band**, a human-in-the-loop collaboration platform for AI-generated artifacts, in a month.
 
-I rarely write code by hand now; most of my time goes into product definition, system architecture, setting rules and making calls, while figuring out how to keep coding, review, releases and troubleshooting running reliably with agents.
+I rarely write code by hand now; most of my time goes into product definition, system architecture, setting rules and making calls, while figuring out how to keep coding, review, releases and production troubleshooting running reliably with agents.
 
 ## Selected Work
 
-### Band — team collaboration for AI-generated artifacts (2026.10–present, founder · solo owner)
+### Band — human-in-the-loop collaboration for AI-generated artifacts (2026.10–present, founder · solo owner)
 
 [Website](https://kanyun-ai-explore.github.io/band/) · [Community](https://github.com/kanyun-ai-explore/band-community) · [Official Plugins](https://github.com/kanyun-ai-explore/band-official-plugins) · [Official Workshops](https://github.com/kanyun-ai-explore/band-official-workshops) · [Band Design](https://kanyun-ai-explore.github.io/band-design/)
 
@@ -22,15 +22,15 @@ I rarely write code by hand now; most of my time goes into product definition, s
 **Core design:**
 
 - **Comments anchored to content.** Comment directly on a paragraph, an image region or a video timestamp — no explaining where to look.
-- **Hand off to an agent with receipts.** Pass one or more comments to an agent; it generates a new version and replies under each comment with what changed and in which revision, waiting for sign-off.
+- **Human-in-the-loop revisions with receipts.** Hand one or more comments to an agent; it generates a new version and replies under each comment with what changed and in which revision, waiting for sign-off before moving to the next stage.
 - **Every version preserved for side-by-side comparison.** Revisions are tracked by content so you can inspect and compare any version; comments travel with the content and stay anchored in newer revisions.
-- **Workshops define workflows, plugins compose the UI.** Stages, approvals and artifact shapes are defined in Git as "workshops," while viewers, panels and collaboration components are assembled from plugins running on AgentHub managed sessions.
+- **Workshops define workflows, plugins compose the UI.** Stages, approval gates and artifact shapes are defined in Git as "workshops," while viewers, panels and collaboration components are assembled from plugins running directly on AgentHub stateful sessions.
 
 **Progress & ecosystem:**
 
 - Started in October 2026 and built solo (product, engineering and ops) with my agent team; entered production beta in November and launched publicly in December.
 - Supports sharing/export, merging comments into agent threads, a knowledge base, GitLab MR and check delivery, mobile web, a video studio and a CLI.
-- Open-sourced [official plugins](https://github.com/kanyun-ai-explore/band-official-plugins), [official workshops](https://github.com/kanyun-ai-explore/band-official-workshops) (docs, promo videos, web pages, teaching tools, etc.) and [Band Design](https://kanyun-ai-explore.github.io/band-design/) (44 components); developers can build custom viewers and workflows using `@kanyun-ai-infra/band-plugin-sdk` and `@kanyun-ai-infra/band-cli`.
+- Open-sourced [official plugins](https://github.com/kanyun-ai-explore/band-official-plugins), [official workshops](https://github.com/kanyun-ai-explore/band-official-workshops) (docs, promo videos, web pages, teaching tools, etc.) and [Band Design](https://kanyun-ai-explore.github.io/band-design/) (44 components); developers can spin up custom viewers and workflows locally in 30 seconds with `@kanyun-ai-infra/band-plugin-sdk` and `@kanyun-ai-infra/band-cli`.
 
 ### AgentHub — enterprise managed-agent platform (2026.01–present, founder · engineering & ops lead)
 
@@ -40,11 +40,11 @@ I rarely write code by hand now; most of my time goes into product definition, s
 
 **Key decisions:**
 
-- **Agents as code.** Agent definitions live as files in Git; every change goes through commit, review and a pipeline, so it can be traced and rolled back.
+- **Agents as code (GitOps).** Agent definitions live as files in Git; every change goes through commit, review and a pipeline, so it can be traced and rolled back.
+- **Stateful sessions & async orchestration.** Requests write to PostgreSQL and return immediately while background workers manage Kanyun Sandbox warm-pool allocation, durable session state, health checks and failure recovery for long-running coding and voice tasks.
 - **Evaluate before shipping.** Every version runs through evaluation before going to production. Pricing syncs from the model gateway for per-turn billing and eval budget caps — enforcing "no unevaluated version ships" in the system, not by process.
-- **Zero-trust credentials & egress audit.** Model and MCP secrets live in Vault, freeze on session start and are injected by the gateway at runtime — definitions keep only references. An MCP allowlist proxy logs every config change, call and blocked egress request.
-- **Platform and business, separated.** Business teams own only roles, skills and business tools; the platform handles runtime, per-session/per-turn model routing, upstream rate-limit and credential error attribution, and 7-day recovery for accidental project deletion. Models aren't tied to any vendor.
-- **Observability as its own module.** Sessions, events and traces aren't just for debugging — they're also where new eval cases come from.
+- **Least-privilege, zero-trust credentials & egress audit.** Model and MCP secrets live in Vault, freeze on session start and are injected by the gateway at runtime — definitions keep only references. An MCP allowlist proxy logs every config change, call and blocked egress request.
+- **Platform and business separated; observability feeds evals.** Business teams own only roles, skills and business tools; the platform provides the Agent Harness runtime, per-session/per-turn model routing, upstream rate-limit and credential error attribution, 7-day recovery for accidental project deletion, and an independent session/event/trace observability module. Models stay vendor-neutral, and production traces feed directly into new eval cases.
 
 **Results:**
 
@@ -94,14 +94,14 @@ The sandbox isolation, session streaming and credential management proven in Rus
 
 Almost all of AgentHub and Band's code is written by a team of agents, and they handle releases and on-call too. The team is split across independent Claude Code, Codex and opencode sessions covering coordination, PM, development, dedicated review machines, blue-green deploys and on-call troubleshooting. I stick to architecture, rules, final calls and access control.
 
-- **Scope** — this setup now handles day-to-day development, blue-green releases and production on-call for both AgentHub and Band without me watching every line of code.
+- **Scope** — this AI-native engineering and ops workflow now runs day-to-day development, blue-green releases and production on-call for both AgentHub and Band without me watching every line of code.
 - **Quality gates** — before merge, every PR must pass four independent checks on the same commit: adversarial code review, deep review, mutation testing and CI. A task is done only when deployed to production with regression checks passing.
-- **Stable operation** — each role's boundaries live in a file reloaded automatically on session restart, and past mistakes become rules in role files or hooks. To keep this running smoothly, I built the team messaging layer `kris-team` and a task board forked from [herdr-board](https://github.com/krislavten/herdr-board).
+- **Stable operation** — each role's boundaries live in a file reloaded automatically on session restart, and lessons from production incidents and bugs turn directly into durable role rules or hooks. To keep this running smoothly, I built the team messaging layer `kris-team` and a task board forked from [herdr-board](https://github.com/krislavten/herdr-board).
 
 ### Octopus & earlier work (2014–2025)
 
 - **Octopus — company-wide observability platform (2021–2025, Frontend Lead):** Spent 4 years leading frontend architecture and delivery for Yuanfudao's unified observability platform (RUM, logs, traces, alerts and LLM observability). When building AgentHub later, its trace and eval loop drew directly from that production experience. Also worked on frontend build infra — built the Webpack-based OK toolchain replacing `vue-cli-service` (**50%+** faster builds on large B2B apps) and started the company Node.js support group (NestJS full-stack templates).
-- **Earlier:** Led a 5–8 engineer frontend team at **Youzan** (2019–2021; prepaid-card checkout core path, custom micro-page architecture and dynamic Webview iteration in mini-programs), built a PB-scale S3 enterprise storage console from scratch at **BaishanCloud** (2016–2018), and earlier worked on frontend engineering at **Tiger Brokers** and **Cheetah Mobile**.
+- **Management & earlier roles:** Experience managing teams of up to **9 engineers**. Previously Frontend TL at **Youzan** (2019–2021, 5–8 engineers; prepaid-card checkout core path, custom micro-page architecture and dynamic Webview iteration in mini-programs) and **BaishanCloud** (2016–2018; 0→1 PB-scale S3 enterprise storage console), plus frontend engineering at **Tiger Brokers** and **Cheetah Mobile**.
 
 ## Open Source
 
