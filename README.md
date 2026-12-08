@@ -73,7 +73,7 @@ Requests are written to the state store and return immediately. Sandbox acquisit
 
 **How it works:** A workspace where humans and agents collaborate around the same artifact — inline annotation, revision, version diffing, review and delivery. Workflows are defined in Git, artifact renderers extend via plugins, and managed sessions run directly on AgentHub.
 
-**Delivery:** As solo owner across product, engineering and ops, I drove my agent team from 0 to 1 in one month (**~3,500 PRs**). Entered production beta in November 2026 with sharing/export, comments merged into agent threads, a knowledge base, GitLab MR/check delivery, mobile web, a video studio and a CLI.
+**Delivery:** As solo owner across product, engineering and ops, I drove my agent team from 0 to 1 in one month (**~3,500 PRs**). Entered production beta in November 2026 and launched publicly in December, with sharing/export, comments merged into agent threads, a knowledge base, GitLab MR/check delivery, mobile web, a video studio and a CLI.
 
 ### Rush — enterprise AI app platform (2025–2026, founder · engineering & ops lead)
 
